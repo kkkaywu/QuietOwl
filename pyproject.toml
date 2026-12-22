@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "QuietOwl"
+dynamic = ["version"]
+description = "Track changes to public sources and replay the evidence offline."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "QuietOwl contributors"}]
+keywords = ["change-tracking", "rss", "atom", "sqlite", "personal-intelligence"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/kkkaywu/QuietOwl"
+Issues = "https://github.com/kkkaywu/QuietOwl/issues"
+Documentation = "https://github.com/kkkaywu/QuietOwl/tree/main/docs"
+
+[project.scripts]
+quietowl = "quietowl.__main__:main"
+
+[tool.setuptools]
+packages = ["quietowl"]
+
+[tool.setuptools.dynamic]
+version = {attr = "quietowl.__version__"}
+
+[tool.setuptools.package-data]
+quietowl = ["report.html"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

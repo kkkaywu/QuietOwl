@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="QuietOwl">
+  <rect width="40" height="40" rx="11" fill="#16483f"/>
+  <path d="M8 9l7 4h10l7-4-1 11q0 10-11 13Q9 30 9 20Z" fill="#cfedcf"/>
+  <g fill="#16483f">
+    <circle cx="15" cy="19.5" r="4.4"/>
+    <circle cx="25" cy="19.5" r="4.4"/>
+  </g>
+  <g fill="#fffefa">
+    <circle cx="16" cy="18.5" r="1.4"/>
+    <circle cx="26" cy="18.5" r="1.4"/>
+  </g>
+  <path d="M17.5 24h5L20 28Z" fill="#a34a10"/>
+</svg>

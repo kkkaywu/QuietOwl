@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QuietOwl · Capture history</title>
+<style>
+:root{--bg:#f3f4ef;--paper:#fffefa;--ink:#162e2b;--green:#056650;--dim:#5d6d69;--line:#d9e0d9;--pale:#e3f2e9;--note:#f3e9d6;--copper:#884216}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0}
+button:focus-visible,select:focus-visible{outline:3px solid #ce763a;outline-offset:2px}
+.main{max-width:1160px;padding:0 35px;margin:auto}
+header,.line,.foot,.tabs,.brand,.tools{display:flex;align-items:center}
+header,.line,.foot{justify-content:space-between;gap:12px}
+header{min-height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;letter-spacing:-.03em;font-size:21px;font-weight:660}
+.brand svg{width:35px}
+.mode{overflow-wrap:anywhere;font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.mode:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}
+h1,h2,p,h3{margin:0}
+h1{font-weight:640;font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.34}
+h2{font-weight:590;font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:36px 0 32px}
+.lead p{margin-top:7px;color:var(--dim)}
+.stats{display:flex;gap:20px;flex-shrink:0}
+.stat{min-width:64px;display:grid;justify-items:start;gap:5px}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.num{font-size:29px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.small,.foot{font-size:13px;color:var(--dim)}
+.board{border:1px solid #d1dbd3;border-radius:17px;overflow:hidden;display:grid;grid-template-columns:minmax(282px,32%) minmax(0,1fr);background:var(--paper);box-shadow:0 5px 17px #31443505}
+.side{border-right:1px solid var(--line);padding:24px 15px 16px}
+#history{max-height:640px;overflow:auto}
+.side .line{padding:0 9px 15px;font-size:14px;font-weight:600}
+.side .line span{font-weight:400;font-size:12px}
+.entry{padding:13px 12px;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;border-radius:10px;line-height:1.55}
+.entry+.entry{margin-top:4px}
+.entry:hover{background:var(--bg)}
+.entry[aria-pressed=true]{background:#16483f;color:#fff}
+.entry[aria-pressed=true] .sub,.entry[aria-pressed=true] .idx{color:#c2dacf}
+.entry[aria-pressed=true] .dot{background:#84dabd}
+.idx{font:13px ui-monospace,"SF Mono",monospace;color:var(--dim)}
+.sub{display:block;font-size:12px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.entry>span:nth-child(2){min-width:0;display:block}
+.entry-name{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:520}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--green)}
+.dot.warn{background:var(--copper)}
+.dot.quiet{background:#8a9792}
+.detail{padding:27px 32px 30px;min-width:0}
+.eyebrow{font-size:12px;color:var(--dim);font-weight:530;letter-spacing:.05em}
+.state{flex-shrink:0;padding:3px 10px;font-size:12px;color:#135941;background:var(--pale);border-radius:30px}
+.state.warn{background:var(--note);color:var(--copper)}
+#heading{margin:14px 0 6px}
+.url{font-size:13px;overflow-wrap:anywhere;color:var(--dim)}
+.tabs{gap:24px;border-bottom:1px solid var(--line);margin:16px 0 20px}
+.tabs button{padding:10px 1px;border-bottom:2px solid transparent;font-size:14px;color:var(--dim)}
+.tabs button[aria-pressed=true]{color:var(--green);font-weight:600;border-color:var(--green)}
+#body{min-height:220px;overflow-wrap:anywhere}
+.sample{padding:17px 19px;background:var(--bg);border-radius:10px}
+.sample+.sample{margin-top:10px}
+.sample .quote{font-size:16px;white-space:pre-wrap;max-height:380px;overflow:auto;line-height:1.9}
+.sample .line{flex-wrap:wrap;font-size:12px;color:var(--dim);margin-bottom:7px}
+.sample.new{background:var(--pale);color:#124938}
+.sample.new .line{color:#216450}
+.sample.before{background:#f3eee5;color:#684327}
+.sample.before .line{color:#805737}
+.summary{margin-top:21px;padding:15px 2px 0;border-top:1px solid var(--line);font-size:14px}
+.summary strong{margin-right:10px;color:var(--green)}
+.fields{margin:0}
+.field{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.field dt{color:var(--dim)}
+.field dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.foot{margin:18px 0 32px;flex-wrap:wrap}
+pre{margin:0;white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;max-height:490px;overflow:auto;background:#f3f5f0;padding:15px;border-radius:8px}
+select{max-width:100%;padding:7px;border-radius:6px;background:var(--paper);border:1px solid var(--line);font-size:14px;margin-top:15px}
+@media(max-width:920px){.lead{flex-direction:column;align-items:flex-start;gap:16px;margin:26px 0}.detail{padding:22px}.main{padding:0 20px}}
+@media(max-width:710px){.board{display:block}.side{padding:16px 12px;border-right:0;border-bottom:1px solid var(--line)}#history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:286px}.entry+.entry{margin:0}.entry{display:block;min-width:0;padding:10px 7px}.entry .dot,.entry .idx{display:none}.entry>span:nth-child(2){min-width:0;display:block}
+.entry-name{font-size:14px}.side .line{padding-bottom:10px}.detail{padding:18px}.sample{padding:14px}.main{padding:0 12px}.stats{gap:12px}.stat+.stat{padding-left:12px}.num{font-size:24px}.small{font-size:12px}.brand{font-size:18px;gap:8px}.brand svg{width:26px}.mode{font-size:12px}header{min-height:62px;flex-wrap:wrap;padding:10px 0;gap:6px}.tabs{gap:15px}.field{grid-template-columns:90px minmax(0,1fr)}.lead{margin:19px 5px}.foot{gap:2px}.sub{font-size:11px}.sample .quote{font-size:15px}.sample .line,.detail>.line{flex-wrap:wrap;gap:4px}.entry .kind{display:none}.eyebrow{font-size:11px;letter-spacing:0}.stat{min-width:0}}
+@media print{body{background:#fff}.main{padding:0}.board{box-shadow:none}.sample{break-inside:avoid}}
+</style>
+<body>
+<div class="main">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#16483f"/>
+        <path d="M8 9l7 4h10l7-4-1 11q0 10-11 13Q9 30 9 20Z" fill="#cfedcf"/>
+        <g fill="#16483f">
+          <circle cx="15" cy="19.5" r="4.4"/>
+          <circle cx="25" cy="19.5" r="4.4"/>
+        </g>
+        <g fill="#fffefa">
+          <circle cx="16" cy="18.5" r="1.4"/>
+          <circle cx="26" cy="18.5" r="1.4"/>
+        </g>
+        <path d="M17.5 24h5L20 28Z" fill="#a34a10"/>
+      </svg>
+      QuietOwl
+    </div>
+    <span class="mode" id="mode"></span>
+  </header>
+  <noscript>This offline report needs JavaScript to display the observations.</noscript>
+  <div class="lead">
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="board">
+    <aside class="side">
+      <div class="line">History<span class="small">Times in UTC</span></div>
+      <div id="history"></div>
+    </aside>
+    <main class="detail">
+      <div class="line">
+        <span class="eyebrow" id="seq"></span>
+        <span class="state" id="state"></span>
+      </div>
+      <h2 id="heading"></h2>
+      <div class="url" id="address"></div>
+      <select id="choose" aria-label="Choose an item" hidden></select>
+      <div class="tabs" role="group" aria-label="Observation details">
+        <button data-panel="0" type="button">Compare</button>
+        <button data-panel="1" type="button">Source</button>
+        <button data-panel="2" type="button">JSON</button>
+      </div>
+      <div id="body" aria-live="polite"></div>
+      <div class="summary" id="summary"></div>
+    </main>
+  </div>
+  <footer class="foot">
+    <span id="footer"></span>
+    <span>Offline only · No requests or notifications</span>
+  </footer>
+</div>
+<script id="evidence" type="application/json">__CAPTURE_DATA__</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const {demo, receipts: rows} = JSON.parse(get('evidence').textContent);
+
+// Source data belongs in text nodes, even when the original contains markup.
+function add(parent, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  parent.appendChild(node);
+  return node;
+}
+
+const pad = n => String(n).padStart(2, '0');
+// The ledger writes observed in ISO 8601 UTC. Leave source timestamps as given.
+const when = row => row.observed.slice(0, 16).replace('T', ' ');
+const kinds = {page: 'Web page', feed: 'Feed', json: 'JSON list', reach: 'Agent Reach'};
+const statuses = {
+  error: 'Failed', not_modified: 'Not modified', partial: 'Partial', empty: 'Empty', ok: 'Success'
+};
+const deltas = {
+  new: 'First seen', changed: 'Updated', unchanged: 'Unchanged', reappeared: 'Earlier version returned'
+};
+const facets = {
+  document: 'Document', listing: 'Listing', transcript: 'Transcript', subtitle: 'Subtitles',
+  metadata: 'Metadata'
+};
+const labels = [
+  'Notice listed', 'First read', 'Repeat read', 'Correction', 'Old version cited', 'Timeout'
+];
+const notes = [
+  'The feed supplied a headline and a link. QuietOwl kept the listing for a later read.',
+  'The vendor watch and the API dependency check shared one read. Both request IDs are on file.',
+  'The text stayed the same. This observation points to the existing version.',
+  'The URL stayed the same. The revised notice limits the change to new signups. Both versions remain available.',
+  'The Weekly quoted the original notice. Its article has its own history, so the correction remains intact.',
+  'The request timed out. The last successful read is still available, and the current state is unknown.'
+];
+
+const count = rows.reduce((sum, row) => sum + row.request_ids.length, 0);
+const revisions = new Set(rows.flatMap(row => row.items.map(item => item.rev)));
+get('mode').textContent = demo ? 'Offline demo' : 'Local snapshot · ' + rows[0].spec.scope;
+get('title').textContent = demo ? 'When did the notice change?' : 'Capture history';
+get('intro').textContent = demo
+  ? 'Trace a correction, a quote from an older version and a failed read.'
+  : 'Select an observation to compare versions and inspect the source.';
+get('footer').textContent = demo
+  ? 'This demo uses fictional companies, products and notices.'
+  : 'This file includes source content. Review it before sharing.';
+
+function quantity(n, name) {
+  return name + (n === 1 ? '' : 's');
+}
+
+for (const [value, name] of [[count, 'Request'], [rows.length, 'Attempt'], [revisions.size, 'Version']]) {
+  const stat = add(get('stats'), 'div', 'stat');
+  add(stat, 'div', 'num', value);
+  add(stat, 'div', 'small', quantity(value, name));
+}
+
+let current = demo ? 3 : rows.length - 1;
+let panel = 0;
+let pos = 0;
+const isWarning = row => ['error', 'partial'].includes(row.status);
+const buttons = rows.map((row, index) => {
+  const button = add(get('history'), 'button', 'entry');
+  button.type = 'button';
+  add(button, 'span', 'idx', pad(row.seq));
+  const group = add(button, 'span');
+  const label = demo ? labels[index] : row.items[0]?.title || row.request_ids.join(' / ');
+  add(group, 'span', 'entry-name', label);
+  const sub = add(group, 'span', 'sub', when(row));
+  const kind = row.status === 'ok' ? kinds[row.spec.kind] : statuses[row.status];
+  add(sub, 'span', 'kind', ' · ' + kind);
+  const same = row.items[0]?.delta === 'unchanged' || row.status === 'not_modified';
+  add(button, 'span', 'dot ' + (isWarning(row) ? 'warn' : same ? 'quiet' : ''));
+  button.addEventListener('click', () => {
+    current = index;
+    pos = 0;
+    render();
+  });
+  return button;
+});
+
+const select = get('choose');
+const tabs = Array.from(document.querySelectorAll('[data-panel]'));
+tabs.forEach((button, index) => button.addEventListener('click', () => {
+  panel = index;
+  render();
+}));
+select.addEventListener('change', () => {
+  pos = select.selectedIndex;
+  render();
+});
+
+function sourceDetails(parent, row, item) {
+  const list = add(parent, 'dl', 'fields');
+  function field(label, value) {
+    const line = add(list, 'div', 'field');
+    add(line, 'dt', '', label);
+    add(line, 'dd', '', value || 'Not provided');
+  }
+  field('Request IDs', row.request_ids.join(', '));
+  field('Scope', row.spec.scope);
+  field('Target', row.spec.target);
+  field('Observed', row.observed);
+  field('Response', row.problem || String(row.code || row.provider?.action || row.status));
+  field('Coverage', row.coverage);
+  if (row.gaps.length) field('Gaps', row.gaps.join(', '));
+  if (item) {
+    field('Author', item.author);
+    field('Published', item.published);
+    field('Updated', item.updated);
+    field('Location', item.ref);
+    field('Variant', item.variant);
+    field('Content hash', item.fingerprint);
+  }
+  field('Payload hash', row.payload_key || (row.base_seq ? 'See observation ' + row.base_seq : 'None'));
+}
+
+function compare(body, row, item) {
+  function card(style, label, version, text) {
+    const box = add(body, 'div', 'sample ' + style);
+    const bar = add(box, 'div', 'line');
+    add(bar, 'span', '', label);
+    add(bar, 'span', '', version);
+    add(box, 'div', 'quote', text);
+  }
+  function show(entry, observation, label, style) {
+    const facet = facets[entry.facet] || entry.facet;
+    card(style, label + ' · ' + when(observation) + ' UTC', facet + ' #' + entry.rev,
+      entry.text || 'No text provided.');
+  }
+  const earlier = rows.slice(0, current).reverse();
+  if (!item) {
+    const base = row.base_seq
+      ? earlier.find(x => x.seq === row.base_seq)
+      : earlier.find(x => x.task === row.task && x.status === 'ok' && x.items.length);
+    const message = row.status === 'not_modified'
+      ? 'The server returned HTTP 304. The previous response still applies.'
+      : row.status === 'empty' ? 'This response contained zero items.' : 'No items to display.';
+    card('before', 'This attempt', row.problem || statuses[row.status], message);
+    if (base?.items[0]) show(base.items[0], base, 'Earlier read · first item', '');
+    return;
+  }
+
+  // A headline and a document can share a URL without being comparable versions.
+  const matches = x => x.locator === item.locator && x.facet === item.facet &&
+    x.language === item.language && x.variant === item.variant;
+  const old = earlier.find(x => x.items.some(matches));
+  const before = old?.items.find(matches);
+  const changed = before && before.rev !== item.rev;
+  if (changed) show(before, old, 'Previous', 'before');
+  show(item, row, changed ? 'Revised' : 'Captured', 'new');
+  if (before && !changed) {
+    card('', 'Previous read', 'Observation ' + pad(old.seq),
+      when(old) + ' UTC · Matching content hash. Both observations share one version.');
+  }
+}
+
+function render() {
+  const row = rows[current];
+  const item = row.items[pos];
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+  tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === panel)));
+  get('seq').textContent = '#' + pad(row.seq) + ' · ' + when(row) + ' UTC · ' + kinds[row.spec.kind];
+  get('state').textContent = row.status === 'ok' && item ? deltas[item.delta] : statuses[row.status];
+  get('state').className = 'state' + (isWarning(row) ? ' warn' : '');
+  get('heading').textContent = item?.title || (row.problem ? 'Capture failed · ' + row.problem
+    : row.status === 'ok' ? 'Untitled item' : statuses[row.status]);
+  get('address').textContent = item?.url || item?.locator || row.spec.target;
+  select.hidden = row.items.length < 2;
+  select.replaceChildren();
+  if (!select.hidden) {
+    row.items.forEach((x, i) => add(select, 'option', '',
+      (i + 1) + ' / ' + row.items.length + ' · ' + (x.title || x.locator).slice(0, 65)));
+    select.selectedIndex = pos;
+  }
+  const body = get('body');
+  body.replaceChildren();
+  if (panel === 2) add(body, 'pre', '', JSON.stringify(row, null, 2));
+  else if (panel === 1) sourceDetails(body, row, item);
+  else compare(body, row, item);
+
+  const summary = get('summary');
+  summary.replaceChildren();
+  add(summary, 'strong', '', demo ? 'What happened' : 'Result');
+  add(summary, 'span', '', demo ? notes[current] : [
+    row.items.length + ' ' + quantity(row.items.length, 'item'),
+    row.gaps.length + ' ' + quantity(row.gaps.length, 'gap'),
+    statuses[row.status]
+  ].join(' · '));
+}
+render();
+</script>
+</body>
+</html>

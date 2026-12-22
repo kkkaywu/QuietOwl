@@ -1,0 +1,20 @@
+[
+  {
+    "ref": "upstream-news",
+    "kind": "feed",
+    "target": "https://github.com/KKKKhazix/AIHOT/commits/main.atom",
+    "interval_seconds": 3600
+  },
+  {
+    "ref": "collector-engineering",
+    "kind": "feed",
+    "target": "https://github.com/KKKKhazix/AIHOT/commits/main.atom",
+    "interval_seconds": 7200
+  },
+  {
+    "ref": "agent-reach-upstream",
+    "kind": "feed",
+    "target": "https://github.com/Panniantong/Agent-Reach/commits/main.atom",
+    "interval_seconds": 3600
+  }
+]

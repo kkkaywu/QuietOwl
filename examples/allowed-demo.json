@@ -1,0 +1,14 @@
+[
+  {
+    "ref": "vendor-updates",
+    "kind": "page",
+    "target": "https://sound.example/updates/v1",
+    "scope": "demo"
+  },
+  {
+    "ref": "api-dependency",
+    "kind": "page",
+    "target": "https://sound.example/updates/v1",
+    "scope": "demo"
+  }
+]

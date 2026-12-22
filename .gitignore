@@ -1,0 +1,34 @@
+# Python, builds and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.DS_Store
+.idea/
+.vscode/
+
+# Local credentials, manifests and captures
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.db
+*.db-*
+*.sqlite*
+*.jsonl
+data/
+local/
+captures/
+reports/
+*.local.json
+/*.json
+/*.html
+/original.txt

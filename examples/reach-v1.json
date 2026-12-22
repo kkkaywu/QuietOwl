@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "channel": "youtube",
+  "action": "subtitle",
+  "backend": "yt-dlp",
+  "items": [
+    {
+      "title": null,
+      "url": "https://video.example/v/42",
+      "author": null,
+      "published_at": null,
+      "text": "这是说明旧接口范围的虚构字幕。",
+      "raw": {"lang": "zh"}
+    }
+  ],
+  "meta": {"elapsed_ms": 40, "attempts": []},
+  "error": null
+}
