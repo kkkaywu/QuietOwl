@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/kkkaywu/QuietOwl/actions/workflows/ci.yml/badge.svg)](https://github.com/kkkaywu/QuietOwl/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-16483f)](pyproject.toml)
-[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-16483f)](LICENSE)
+[![MIT + NO CLAUDE](https://img.shields.io/badge/license-MITNC--1.0-16483f)](LICENSE)
 
 [简体中文](README.zh-CN.md) · [CLI guide](docs/cli.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
@@ -70,4 +70,10 @@ QuietOwl is a single-writer tool for trusted local use. Read only public sources
 
 - [Architecture and record format](docs/architecture.md) explains identity, history, failure handling, and the design influences of [AIHOT](https://github.com/KKKKhazix/AIHOT) and [Agent Reach](https://github.com/Panniantong/Agent-Reach).
 - [Contributing](CONTRIBUTING.md) covers local tests, fixtures, and pull requests.
-- [Changelog](CHANGELOG.md) tracks changes. QuietOwl is licensed under [Apache 2.0](LICENSE).
+- [Changelog](CHANGELOG.md) tracks changes.
+
+## License
+
+QuietOwl is source-available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). It grants MIT-style permissions subject to an exclusion for Anthropic and the other parties defined in Section 2. Redistributions and derivative works must preserve the exclusion.
+
+Independent users may choose their own tools for their own non-Anthropic purposes. This gives Anthropic no rights to retain or train on the work. See [Section 2(c)](LICENSE) for the conditions.

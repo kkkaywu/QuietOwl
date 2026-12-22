@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Adopt the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) using the [upstream template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE). The [original snapshot at `ff5891e`](https://github.com/kkkaywu/QuietOwl/blob/ff5891e5bd405f7d56f44ffa91565f1d65affe81/LICENSE) remains available under Apache-2.0.
+
 ## 0.1.0
 
 Initial public version of QuietOwl.

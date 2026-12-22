@@ -2,6 +2,8 @@
 
 The project currently focuses on reliable collection and offline replay. Small fixes, real-world parsing cases reduced to fictional examples, documentation corrections, and accessibility improvements are welcome.
 
+Before submitting a change, review the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) and check that you can share your contribution under those terms.
+
 ## Run locally
 
 Clone the repository, open its root, and use Python 3.9+ with SQLite.

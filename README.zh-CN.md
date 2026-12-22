@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/kkkaywu/QuietOwl/actions/workflows/ci.yml/badge.svg)](https://github.com/kkkaywu/QuietOwl/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-16483f)](pyproject.toml)
-[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-16483f)](LICENSE)
+[![MIT + NO CLAUDE](https://img.shields.io/badge/license-MITNC--1.0-16483f)](LICENSE)
 
 [English](README.md) · [命令手册](docs/cli.md) · [架构设计](docs/architecture.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
@@ -66,4 +66,10 @@ python3 examples/changes.py < observations.jsonl
 
 本版面向可信的单机单写环境。只采集有权保存的公开材料。`scope` 负责数据分组，不能代替访问控制。数据库、导出文件和报告可能含有来源全文，分享前请阅读[安全说明](SECURITY.md)。
 
-欢迎通过[贡献指南](CONTRIBUTING.md)参与开发。变更见[更新记录](CHANGELOG.md)，项目采用 [Apache-2.0](LICENSE) 许可证。
+欢迎通过[贡献指南](CONTRIBUTING.md)参与开发。变更见[更新记录](CHANGELOG.md)。
+
+## 许可证
+
+QuietOwl 采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)，属于源码可用（source-available）项目。该许可提供类似 MIT 的授权，但排除 Anthropic 和第 2 条定义的其他主体。再分发和衍生作品须保留这一排除条款。
+
+独立使用者可为自身与 Anthropic 无关的目的自行选择工具。Anthropic 不会因此获得留存本作品或用其训练模型的权利。具体条件见[许可证第 2(c) 条](LICENSE)。
