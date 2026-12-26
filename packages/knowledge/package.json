@@ -1,0 +1,14 @@
+{
+  "name": "@quietowl/knowledge",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "diff": "^8.0.4",
+    "pg": "^8.16.3",
+    "proper-lockfile": "^4.1.2",
+    "@quietowl/ontology": "*",
+    "@quietowl/observation": "*"
+  }
+}

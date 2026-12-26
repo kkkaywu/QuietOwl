@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 734" width="1020" height="734" role="img" aria-labelledby="title desc">
+  <title id="title">QuietOwl、公共 RSSHub 与 X 的一次订阅检查 · One feed check</title>
+  <desc id="desc">QuietOwl requests one user's feed from RSSHub. A cache hit skips the X read. On a miss, RSSHub tries the public timeline and returns an XML feed. QuietOwl verifies the author and records new or revised posts.</desc>
+  <defs>
+    <marker id="forward" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L8 5 1 9" fill="none" stroke="#147362" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="cached" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L8 5 1 9" fill="none" stroke="#ac6416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:19px; text-anchor:middle; fill:#172f2e }
+      .actor { font-size:25px; font-weight:650 }
+      .sub { font-size:16px; fill:#48605f }
+      .route { font-family: "SFMono-Regular",Consolas,monospace; font-size:17px; fill:#125e52 }
+      .label { font-size:20px; font-weight:600 }
+      .spine { stroke:#acbebb; stroke-dasharray:5 6; stroke-width:1.6; fill:none }
+      .arrow { stroke:#147362; stroke-width:2.4; fill:none; marker-end:url(#forward) }
+      .hit { fill:#874907 }
+      .miss { fill:#135c50 }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1018" height="732" rx="21" fill="#fbfcfa" stroke="#d9e2df" stroke-width="2"/>
+  <path d="M142 111V581M510 111V556M878 111V452" class="spine"/>
+  <g>
+    <rect x="24" y="22" width="236" height="88" rx="14" fill="#e4f3ed"/>
+    <rect x="392" y="22" width="236" height="88" rx="14" fill="#fff1d9"/>
+    <rect x="760" y="22" width="236" height="88" rx="14" fill="#eaf0f5"/>
+    <text class="actor" x="142" y="59">QuietOwl</text>
+    <text class="sub" x="142" y="87">本机服务 · Your server</text>
+    <text class="actor" x="510" y="59">RSSHub</text>
+    <text class="sub" x="510" y="87">公共实例 · Public instance</text>
+    <text class="actor" x="878" y="59">X</text>
+    <text class="sub" x="878" y="87">访客视图 · Public view</text>
+  </g>
+  <text class="label" x="326" y="151">请求订阅 · Fetch feed</text>
+  <text class="route" x="326" y="181">GET /twitter/user/owl_demo</text>
+  <circle cx="142" cy="199" r="5" fill="#147362"/>
+  <path class="arrow" d="M142 199H506"/>
+  <rect x="379" y="225" width="262" height="54" rx="10" fill="#fff6e7" stroke="#e5c187"/>
+  <text class="label" x="510" y="259">检查缓存 · Check cache</text>
+  <path d="M437 279V297Q437 307 427 307H204Q188 307 188 323V432Q188 448 204 448H490" stroke="#ac6416" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#cached)"/>
+  <text class="label hit" x="339" y="354">命中缓存</text>
+  <text x="339" y="383">复用已有结果</text>
+  <text class="sub hit" x="339" y="412">Cache hit · skip X</text>
+  <text class="label miss" x="694" y="315">缓存未命中 · Cache miss</text>
+  <text class="sub" x="694" y="342">公开主页或访客接口 · Page or guest API</text>
+  <path class="arrow" d="M510 360H874"/>
+  <text class="label" x="694" y="405">可见的近期帖子</text>
+  <text class="sub" x="694" y="431">Recent visible posts</text>
+  <path class="arrow" d="M878 448H530"/>
+  <circle cx="510" cy="448" r="7" fill="#fff6e7" stroke="#ac6416" stroke-width="2.5"/>
+  <circle cx="878" cy="448" r="4.5" fill="#147362"/>
+  <text class="label" x="326" y="502">返回订阅 · Return feed</text>
+  <text class="route" x="326" y="530">RSS / Atom XML</text>
+  <path class="arrow" d="M510 547H146"/>
+  <circle cx="510" cy="547" r="4.5" fill="#147362"/>
+  <text class="sub" x="727" y="509">返回范围由实例和 X 决定</text>
+  <text class="sub" x="727" y="533">Coverage varies by instance and X</text>
+  <rect x="24" y="579" width="972" height="130" rx="15" fill="#e9f4ef"/>
+  <text x="170" y="614" class="sub miss">本机处理 · Local processing</text>
+  <text x="170" y="653" class="label">核对账号与帖子链接</text>
+  <text x="170" y="680" class="sub">Verify profile and author</text>
+  <path class="arrow" d="M305 649H350"/>
+  <text x="503" y="653" class="label">比对帖子 ID 和内容</text>
+  <text x="503" y="680" class="sub">Compare ID and content</text>
+  <path class="arrow" d="M651 649H696"/>
+  <text x="843" y="653" class="label">记录新增和修订</text>
+  <text x="843" y="680" class="sub">Save new or revised posts</text>
+</svg>

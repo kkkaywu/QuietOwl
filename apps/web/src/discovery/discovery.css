@@ -1,0 +1,568 @@
+@import "./results.css";
+@import "./x.css";
+.discover {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.discScroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 3px var(--pad) 45px;
+}
+.main:has(.discover) .today {
+  display: none;
+}
+.rail .emptyRail {
+  padding: 6px 12px;
+}
+.layout[data-compact="true"] .emptyRail {
+  display: none;
+}
+.goalCard .findMore {
+  white-space: nowrap;
+}
+.progressTrail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 52px);
+  margin: 8px auto 28px;
+  max-width: 740px;
+}
+.progressTrail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.progressTrail li span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 100px;
+  font-size: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.progressTrail [aria-current],
+.progressTrail li.passed {
+  font-weight: 550;
+  color: var(--blue);
+}
+.progressTrail [aria-current] span {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.progressTrail .passed span {
+  background: var(--tint);
+  box-shadow: none;
+}
+.progressTrail .passed svg {
+  height: 14px;
+}
+.discCard {
+  min-width: 0;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--elevation);
+  padding: 26px;
+}
+.startWrap,
+.reviewWrap,
+.successCard {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 735px;
+}
+.startCard {
+  padding: clamp(24px, 3vw, 36px);
+}
+.startHeading {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.startHeading p {
+  color: var(--secondary-text);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.startMark {
+  flex-shrink: 0;
+}
+.startMark,
+.platformTitle > div:first-child {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--blue);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+.startMark svg {
+  width: 24px;
+  height: 24px;
+}
+.startCard h2 {
+  font-size: clamp(21px, 2vw, 25px);
+  letter-spacing: -0.6px;
+  margin: 0 0 4px;
+}
+.subjectLine p,
+.successCard p {
+  color: var(--secondary-text);
+}
+.interestField {
+  min-height: 60px;
+  margin: 23px 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  padding: 0 18px;
+  background: var(--card);
+}
+.interestField:focus-within {
+  outline: 3px solid var(--tint);
+  border-color: var(--ring);
+}
+.interestField svg {
+  color: var(--muted-foreground);
+  width: 21px;
+  height: 21px;
+}
+.interestField input {
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.examples,
+.searchActions,
+.privacy,
+.analyzing,
+.engine,
+.discoveryFoot,
+.discoveryFoot span,
+.platformChoices label,
+.reviewCard h3,
+.frequency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.examples {
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+.examples button,
+.historyQueries button {
+  background: var(--muted);
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 7px 11px;
+  color: var(--secondary-text);
+  gap: 5px;
+}
+.examples button:hover,
+.historyQueries button[aria-pressed="true"],
+.historyQueries button:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.examples button svg,
+.historyQueries button svg {
+  height: 14px;
+  width: 14px;
+}
+.searchActions {
+  margin-top: 28px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.searchActions .primary {
+  padding-inline: 22px;
+  min-height: 42px;
+  margin-left: auto;
+}
+.searchActions .link {
+  font-size: 13px;
+}
+.privacy,
+.advancedGoal {
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.privacy {
+  align-items: flex-start;
+  margin: 20px 14px;
+}
+.privacy svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+}
+.advancedGoal {
+  display: flex;
+  margin: 0 auto;
+  text-align: left;
+  padding-inline: 12px;
+}
+.advancedGoal:hover {
+  color: var(--blue);
+}
+.interpret {
+  margin: 21px 0 0;
+}
+.engine,
+.analyzing {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--blue);
+}
+.interpret small {
+  color: var(--amber);
+}
+.startFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 33%);
+  gap: 14px;
+  margin: 14px 0;
+}
+.startFields label,
+.reviewFields label,
+.duplicates,
+.term {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+}
+.discover
+  :is(.startFields, .duplicates, .reviewCard, .retryLine, .term)
+  :is(input:not([type="checkbox"]), select, textarea) {
+  appearance: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 12px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+}
+.duplicates {
+  margin: 16px 0;
+  color: var(--amber);
+}
+.planBox {
+  font-size: 12.5px;
+  background: var(--muted);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.planBox .term {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.planCount {
+  font-size: 13px;
+  margin-top: 14px;
+  font-weight: 550;
+}
+.planCount .link {
+  font-size: 12px;
+}
+.platformChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 10px 0 12px;
+}
+.platformChoices label {
+  cursor: pointer;
+  font-weight: 500;
+}
+.discover input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.planBox p:not([role]),
+.reviewFields small {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+.reviewCard {
+  padding: clamp(20px, 3vw, 38px);
+}
+.reviewCard h3 {
+  margin: 22px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.reviewCard h3 svg,
+.reviewCard li b {
+  color: var(--blue);
+}
+.reviewFields {
+  display: grid;
+  gap: 11px;
+}
+.optionalGoal {
+  margin-top: 20px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.optionalGoal summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.optionalGoal summary::-webkit-details-marker {
+  display: none;
+}
+.optionalGoal summary svg {
+  color: var(--blue);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.optionalGoal summary span {
+  color: var(--secondary-text);
+  margin-left: auto;
+  min-width: 0;
+}
+.optionalGoal summary::after {
+  content: "";
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 3px 0;
+  flex: none;
+  transform: rotate(45deg);
+}
+.optionalGoal[open] summary::after {
+  transform: rotate(225deg);
+}
+.optionalGoal[open] {
+  padding-bottom: 14px;
+}
+.reviewCard li {
+  overflow-wrap: anywhere;
+  margin: 9px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.reviewCard li b {
+  font-weight: 550;
+  margin-right: 8px;
+}
+.reviewCard .frequency {
+  margin: 18px 0 8px;
+  gap: 13px;
+  font-size: 13px;
+}
+.reviewCard .frequency select {
+  padding-right: 18px;
+}
+.discover .discoveryFoot {
+  padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  gap: 16px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.discoveryFoot span {
+  color: var(--secondary-text);
+  margin-left: auto;
+}
+.discoveryFoot [role="alert"] {
+  width: 100%;
+}
+.successCard {
+  max-width: 580px;
+  text-align: center;
+  padding: clamp(24px, 4vw, 56px);
+}
+.successIcon {
+  color: var(--success);
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+}
+.successCard p {
+  margin: 9px 0 24px;
+}
+.successCard .line {
+  justify-content: center;
+}
+@media (max-width: 630px) {
+  .discover .discScroll {
+    padding-inline: 12px;
+  }
+  .progressTrail {
+    margin: 4px 0 17px;
+    gap: 13px;
+  }
+  .progressTrail li {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .progressTrail li:not([aria-current]) {
+    font-size: 0;
+    gap: 0;
+  }
+  .discCard {
+    border-radius: 16px;
+    padding: 19px;
+  }
+  .startMark {
+    display: none;
+  }
+  .startHeading p {
+    font-size: 12.5px;
+  }
+  .planBox {
+    padding: 12px;
+  }
+  .planBox .term {
+    gap: 8px;
+  }
+  .interestField {
+    padding: 0 11px;
+    min-height: 50px;
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .interestField svg {
+    height: 16px;
+    width: 16px;
+  }
+  .searchActions {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  .searchActions .primary {
+    padding-inline: 14px;
+  }
+  .searchActions .hint + .primary {
+    width: 100%;
+  }
+  .startFields {
+    grid-template-columns: minmax(0, 1fr) minmax(128px, 42%);
+    gap: 10px;
+  }
+  .discover :is(.startFields, .duplicates, .reviewCard, .retryLine, .term) :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .discover .discoveryFoot {
+    padding-inline: 12px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .discoveryFoot button:is(.primary, .secondary) {
+    min-height: 40px;
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .discoveryFoot span {
+    margin-inline: auto;
+  }
+  .discover .discoveryFoot.withProfiles {
+    justify-content: space-between;
+    padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .discoveryFoot.withProfiles span {
+    order: -1;
+    justify-content: center;
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .discoveryFoot.withProfiles [role="alert"] {
+    order: -2;
+  }
+  .discoveryFoot svg {
+    display: none;
+  }
+  .privacy {
+    margin-inline: 5px;
+  }
+  .platformChoices {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 5px;
+  }
+  .platformChoices label {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .examples button {
+    padding: 7px 9px;
+  }
+}
+@media (max-height: 820px) {
+  .progressTrail {
+    margin: 3px auto 15px;
+  }
+  .startCard {
+    padding-block: 20px;
+  }
+  .interestField {
+    min-height: 48px;
+    margin: 14px 0;
+  }
+  .interpret {
+    margin-top: 14px;
+  }
+  .searchActions {
+    margin-top: 16px;
+  }
+  .reviewCard {
+    padding-block: 17px;
+  }
+  .reviewCard h3 {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .startFields {
+    grid-template-columns: 1fr;
+  }
+  .searchActions .link {
+    font-size: 12px;
+  }
+  .discoveryFoot span {
+    font-size: 11px;
+  }
+  .discoveryFoot button:is(.primary, .secondary) {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}

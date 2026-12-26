@@ -1,0 +1,252 @@
+.entryChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: var(--muted);
+}
+.startCard .xNameSwitch {
+  font-size: 13px;
+  min-height: 26px;
+}
+.xMatches {
+  padding-block: 16px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.xMatches p {
+  color: var(--secondary-text);
+}
+.xMatches article {
+  padding: 14px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.xMatches article div {
+  flex: 1 1 180px;
+}
+.entryChoice button {
+  min-height: 34px;
+  padding-inline: 14px;
+  gap: 5px;
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--secondary-text);
+}
+.entryChoice button[aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 4px #00000014;
+  font-weight: 550;
+  color: var(--blue);
+}
+.entryChoice button:hover {
+  color: var(--blue);
+}
+.startCard .entryChoice + .interestField {
+  margin-top: 12px;
+}
+.networkPrompt,
+.xIdentity,
+.xTerms {
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 15px 17px;
+  line-height: 1.65;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.networkPrompt .line,
+.xApi .line {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+.hubPlan strong,
+.hubResult strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.hubPlan strong svg,
+.hubResult strong svg {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+}
+.hubPlan > code,
+.hubResult > code {
+  display: block;
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--secondary-text);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.hubPlan .link,
+.hubResult details,
+.hubLookup,
+.hubAlternative {
+  margin-top: 9px;
+  font-size: 13px;
+}
+.hubResult {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.xSource {
+  line-height: 1.65;
+  font-size: 13px;
+}
+.xLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blue);
+  font-weight: 550;
+  font-size: 13px;
+  gap: 3px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.xLink svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.xLink:hover {
+  text-decoration: underline;
+}
+.xIdentity .xLink {
+  font-size: 15px;
+}
+.xTerms label,
+.xIdentity label,
+.xStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.xTerms label {
+  align-items: flex-start;
+}
+.xTerms input {
+  margin-top: 2px;
+}
+.xTerms a {
+  margin: 6px 0 0 25px;
+}
+.xApi,
+.xAlternative,
+.xAnother {
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.xSource p,
+.xSource ol {
+  color: var(--secondary-text);
+  margin-top: 6px;
+}
+.xSource h4 {
+  font-size: 15px;
+  font-weight: 550;
+}
+.xApi details {
+  margin-top: 10px;
+}
+.xSource summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--blue);
+}
+.xSource summary svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.xSource ol {
+  list-style: decimal;
+  padding-left: 20px;
+}
+.xSource li + li {
+  margin-top: 6px;
+}
+.xSource code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.xSource .retryLine {
+  margin: 12px 0 2px;
+}
+.xAnother {
+  border: none;
+  padding-bottom: 12px;
+}
+.xAnother summary {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.xSummary .xLink {
+  margin-left: 8px;
+}
+.profileReview .xLink {
+  margin-right: 12px;
+  margin-bottom: 6px;
+}
+.objects > div:has(.savedX) {
+  flex-wrap: wrap;
+}
+.savedX {
+  flex-basis: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.savedX .line {
+  gap: 6px;
+}
+.savedX .xStatus {
+  flex-wrap: wrap;
+}
+.xStatus button {
+  font-size: 12.5px;
+}
+@media (max-width: 790px) {
+  .directX .candidates {
+    grid-row: 1;
+  }
+  .discover .directX .backToSources {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .xApi .line,
+  .networkPrompt .line {
+    gap: 10px;
+  }
+  .xSource .retryLine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entryChoice button {
+    padding-inline: 11px;
+  }
+  .xTerms,
+  .xIdentity,
+  .networkPrompt {
+    padding: 12px;
+  }
+  .discover .discoveryFoot:has(button.primary) span {
+    line-height: 1.4;
+    text-align: center;
+  }
+}

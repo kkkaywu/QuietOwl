@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietowl-agent-reach"
+version = "0.1.0"
+description = "Offline Agent Reach v1 result reader for QuietOwl."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+dependencies = ["quietowl-acquisition==0.1.0"]
+
+[tool.uv.sources]
+quietowl-acquisition = { workspace = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quietowl.agent_reach*"]

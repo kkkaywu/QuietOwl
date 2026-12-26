@@ -1,0 +1,12 @@
+{
+  "name": "@quietowl/public",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@quietowl/observation": "*",
+    "cheerio": "^1.2.0",
+    "ipaddr.js": "^2.3.0",
+    "zod": "^4.3.6"
+  }
+}

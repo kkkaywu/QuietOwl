@@ -1,0 +1,9 @@
+{
+  "name": "@quietowl/intelligence",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@quietowl/ontology": "*"
+  }
+}

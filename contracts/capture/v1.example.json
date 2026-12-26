@@ -1,0 +1,48 @@
+{
+  "base_seq": null,
+  "batch": "synthetic-4",
+  "charset": "utf-8",
+  "code": 200,
+  "coverage": "static_page",
+  "format": "capture/v1",
+  "gaps": [],
+  "items": [
+    {
+      "attributes": {
+        "links": []
+      },
+      "author": "Example Audio",
+      "delta": "changed",
+      "facet": "document",
+      "fingerprint": "dd9a86a867ca62b6199f986556d088f78985c07b0078781e146710183426ea26",
+      "first_seq": 4,
+      "language": "und",
+      "locator": "https://sound.example/updates/v1",
+      "published": "2026-06-04T09:00:00+08:00",
+      "ref": "document",
+      "rev": 3,
+      "text": "Only new signups will stop on July 1. Existing customers can keep using Flow v1.",
+      "title": "Changes to the Flow v1 API",
+      "updated": null,
+      "url": "https://sound.example/updates/v1",
+      "variant": "page"
+    }
+  ],
+  "observed": "2026-06-06T02:00:00.000000+00:00",
+  "parser": "0.1.0",
+  "payload_key": "b646394ef1527efea646c5bc2c4ec59065538acdd9048dbd16a4b81ae866ed7b",
+  "problem": null,
+  "provider": {},
+  "request_ids": [
+    "track-notice"
+  ],
+  "seq": 4,
+  "spec": {
+    "kind": "page",
+    "language": "und",
+    "scope": "demo",
+    "target": "https://sound.example/updates/v1"
+  },
+  "status": "ok",
+  "task": "83d0d4cd55097a69cf7fa464ecf6f1947faf06f9ce6f64d3064ffba0f51be658"
+}

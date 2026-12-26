@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietowl-cli"
+version = "0.1.0"
+description = "QuietOwl command line application and offline HTML reports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+dependencies = ["quietowl-acquisition==0.1.0", "quietowl-agent-reach==0.1.0"]
+
+[project.scripts]
+quietowl = "quietowl.cli:main"
+
+[tool.uv.sources]
+quietowl-agent-reach = { workspace = true }
+quietowl-acquisition = { workspace = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quietowl = ["report.html"]

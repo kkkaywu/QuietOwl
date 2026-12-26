@@ -1,0 +1,262 @@
+.research {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.researchStart,
+.researchOpt {
+  background: var(--wash, light-dark(#f2f7f6, #1d302c));
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.researchOpt {
+  margin-block: 17px;
+  color: var(--ink);
+  display: grid;
+  gap: 5px;
+}
+.researchTitle,
+.researchTitle h3,
+.researchNotice,
+.researchStatus,
+.researchActions,
+.researchCheck,
+.researchLog summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.researchTitle,
+.researchNotice,
+.researchStatus {
+  justify-content: space-between;
+  gap: 6px;
+}
+.researchTitle h3 {
+  margin: 0;
+}
+.researchTitle h3 span {
+  color: var(--jade);
+  font-size: 12px;
+  font-weight: 550;
+}
+.researchTitle svg,
+.researchLog svg,
+.researchStatus svg,
+.researchLink svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.researchTitle h3 svg {
+  color: var(--jade);
+  width: 18px;
+  height: 18px;
+}
+.researchStatus {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 6px 0 10px;
+  justify-content: flex-start;
+}
+.researchStatus span {
+  margin-left: auto;
+}
+.researchNotice {
+  background: var(--wash);
+  color: var(--jade);
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 9px 12px;
+  margin-top: 12px;
+}
+.researchActions {
+  margin-top: 10px;
+  gap: 7px 16px;
+}
+.researchActions button {
+  min-height: 28px;
+}
+.research .researchActions button:disabled {
+  opacity: 0.58;
+}
+.researchFields {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+.researchFields label {
+  font-weight: 550;
+  color: var(--ink);
+  font-size: 13px;
+  display: block;
+}
+.researchFields label span {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.researchFields input {
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+.researchCheck {
+  flex-wrap: nowrap;
+  cursor: pointer;
+  font-weight: 550;
+}
+.researchCheck input[type="checkbox"] {
+  accent-color: var(--jade, var(--blue));
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+.researchConfig {
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.researchConfig .researchCheck {
+  font-size: 13px;
+  margin-block: 12px;
+}
+.research .researchConfig p,
+.research .researchScope,
+.researchFields p,
+.researchStart p,
+.researchLog p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--secondary-text);
+  margin-block: 3px;
+}
+.research p[role="alert"] {
+  color: light-dark(#9b4022, #ffb293);
+}
+.researchHighlights {
+  margin-top: 12px;
+  padding: 2px 16px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+.researchExcerpt,
+.researchEvidence,
+.researchLog article {
+  padding: 13px 0;
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.researchExcerpt + .researchExcerpt,
+.researchEvidence + .researchEvidence,
+.researchLog article + article {
+  border-top: 1px solid var(--border);
+}
+.researchExcerpt small,
+.researchEvidence small {
+  color: var(--jade);
+}
+.researchLink {
+  font-size: 12px;
+  line-height: 1.6;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--jade);
+}
+.researchLink svg {
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.research blockquote {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.researchLog {
+  border-top: 1px solid var(--border);
+  padding-block: 10px;
+  margin-top: 8px;
+}
+.researchLog + .researchLog {
+  margin-top: 0;
+}
+.researchLog summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--secondary-text);
+}
+.researchLog summary::after {
+  content: "›";
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+}
+.researchLog[open] > summary::after {
+  transform: rotate(90deg);
+}
+.researchLog button,
+.researchLog label {
+  margin-block: 8px;
+}
+.researchDiff {
+  border-left: 2px solid var(--border);
+  padding: 0 10px;
+  margin: 4px 0;
+}
+.researchDiff blockquote {
+  font-size: 13px;
+  margin-block: 4px;
+}
+.researchLog article small {
+  display: block;
+}
+.researchEvidence .researchActions,
+.researchEvidence .researchStatus {
+  margin: 0;
+}
+.researchSpin {
+  animation: researchTurn 1.2s linear infinite;
+}
+.researchContext p {
+  font-size: 13px;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 8px;
+}
+.researchContext mark {
+  color: var(--ink);
+  background: light-dark(#ffedaf, #725923);
+}
+.researchContext button {
+  font-size: 12px;
+}
+@keyframes researchTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .researchSpin {
+    animation: none;
+  }
+}
+@container (max-width:390px) {
+  .research .researchStatus span {
+    margin-left: 0;
+  }
+  .researchTitle {
+    flex-wrap: wrap;
+  }
+  .researchHighlights {
+    padding: 1px 12px;
+  }
+}

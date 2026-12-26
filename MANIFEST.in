@@ -1,4 +1,15 @@
-include README.zh-CN.md CONTRIBUTING.md SECURITY.md CHANGELOG.md
+include README.zh-CN.md CONTRIBUTING.md SECURITY.md CHANGELOG.md requirements.txt uv.lock
+include apps/cli/pyproject.toml apps/cli/README.md apps/cli/LICENSE
+include packages/acquisition/pyproject.toml packages/acquisition/README.md packages/acquisition/LICENSE
+include connectors/agent-reach/pyproject.toml connectors/agent-reach/README.md connectors/agent-reach/LICENSE
+recursive-include quietowl *.py
+recursive-include apps/cli/src *.py *.html
+recursive-include packages/acquisition/src *.py
+recursive-include connectors/agent-reach/src *.py
+recursive-include apps/cli/tests *.py
+recursive-include packages/acquisition/tests *.py
+recursive-include connectors/agent-reach/tests *.py
+recursive-include tests *.py
+recursive-include contracts *.md *.json
 recursive-include docs *.md *.svg *.png
 recursive-include examples *.py *.json
-recursive-include tests *.py

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuietOwl capture/v1 observation",
+  "description": "One replayed attempt. Consumers should ignore unrecognized properties.",
+  "type": "object",
+  "required": [
+    "format", "seq", "task", "spec", "batch", "observed", "request_ids", "status",
+    "code", "problem", "coverage", "gaps", "payload_key", "base_seq", "parser",
+    "provider", "charset", "items"
+  ],
+  "properties": {
+    "format": { "const": "capture/v1" },
+    "seq": { "$ref": "#/$defs/sequence" },
+    "task": { "$ref": "#/$defs/fingerprint" },
+    "spec": {
+      "type": "object",
+      "required": ["kind", "target", "scope", "language"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "description": "feed, page and json use HTTPS. Other kinds identify external protocols."
+        },
+        "target": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "language": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$" }
+      }
+    },
+    "batch": { "type": "string" },
+    "observed": { "type": "string", "format": "date-time" },
+    "request_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "\\S" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": { "enum": ["ok", "empty", "not_modified", "partial", "error"] },
+    "code": { "type": ["integer", "null"] },
+    "problem": { "$ref": "#/$defs/nullableText" },
+    "coverage": { "type": "string" },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "payload_key": { "anyOf": [{ "$ref": "#/$defs/fingerprint" }, { "type": "null" }] },
+    "base_seq": { "type": ["integer", "null"], "minimum": 1 },
+    "parser": { "type": "string" },
+    "provider": { "type": "object" },
+    "charset": { "type": "string" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "if": { "properties": { "status": { "const": "not_modified" } } },
+  "then": {
+    "properties": {
+      "code": { "const": 304 },
+      "base_seq": { "$ref": "#/$defs/sequence" },
+      "items": { "maxItems": 0 }
+    }
+  },
+  "else": { "properties": { "base_seq": { "type": "null" } } },
+  "$defs": {
+    "sequence": { "type": "integer", "minimum": 1 },
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nullableText": { "type": ["string", "null"] },
+    "item": {
+      "type": "object",
+      "required": [
+        "rev", "first_seq", "delta", "locator", "facet", "language", "variant",
+        "fingerprint", "ref", "attributes", "url", "title", "text", "author",
+        "published", "updated"
+      ],
+      "properties": {
+        "rev": { "$ref": "#/$defs/sequence" },
+        "first_seq": { "$ref": "#/$defs/sequence" },
+        "delta": { "enum": ["new", "unchanged", "changed", "reappeared"] },
+        "locator": { "type": "string" },
+        "facet": { "type": "string" },
+        "language": { "type": "string" },
+        "variant": { "type": "string" },
+        "fingerprint": { "$ref": "#/$defs/fingerprint" },
+        "ref": { "$ref": "#/$defs/nullableText" },
+        "attributes": { "type": "object" },
+        "url": { "$ref": "#/$defs/nullableText" },
+        "title": { "$ref": "#/$defs/nullableText" },
+        "text": { "$ref": "#/$defs/nullableText" },
+        "author": { "$ref": "#/$defs/nullableText" },
+        "published": { "$ref": "#/$defs/nullableText" },
+        "updated": { "$ref": "#/$defs/nullableText" }
+      }
+    }
+  }
+}

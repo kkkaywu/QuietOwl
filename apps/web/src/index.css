@@ -1,0 +1,101 @@
+/* shadcn/ui Base Rhea · neutral surfaces and blue actions */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@source "./";
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@theme inline {
+  --font-sans:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --card: #fff;
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.488 0.243 264.376);
+  --primary-foreground: #f5f9ff;
+  --secondary: oklch(0.967 0.001 286.375);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: #696971;
+  --border: oklch(0.922 0 0);
+  --input: var(--border);
+  --ring: #88a1d4;
+  --radius: 0.875rem;
+  --sidebar: oklch(0.985 0 0);
+  --destructive: #a92338;
+  --blue: var(--primary);
+  --ink: var(--foreground);
+  --canvas: color-mix(in oklch, var(--foreground) 3%, var(--card));
+  --tint: color-mix(in oklch, #4285ff 10%, var(--card));
+  --line: color-mix(in oklch, var(--foreground) 9%, transparent);
+  --secondary-text: light-dark(#55555f, #bcbcc4);
+  --success: light-dark(#067657, #84dcba);
+  --amber: light-dark(#924c13, #ffc577);
+  --danger: light-dark(#b43831, #ffa994);
+  --elevation: 0 1px 3px #00000005, 0 7px 24px #17204408, 0 0 0 1px var(--line);
+  font-size: 16px;
+}
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --card: oklch(0.205 0 0);
+  --foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.274 0.006 286.033);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: #aaaab2;
+  --primary: oklch(0.5 0.2 264);
+  --blue: #96bcff;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --sidebar: oklch(0.205 0 0);
+  --canvas: var(--background);
+  --tint: color-mix(in oklch, #4269dc 24%, var(--card));
+  --destructive: #ff9dad;
+  --elevation: 0 4px 24px #0002, 0 0 0 1px var(--line);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans bg-background text-foreground;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+}

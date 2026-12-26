@@ -1,0 +1,53 @@
+version = 1
+revision = 5
+requires-python = ">=3.9"
+
+[manifest]
+members = [
+    "quietowl",
+    "quietowl-acquisition",
+    "quietowl-agent-reach",
+    "quietowl-cli",
+]
+
+[[package]]
+name = "quietowl"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "quietowl-cli" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "quietowl-cli", editable = "apps/cli" }]
+
+[[package]]
+name = "quietowl-acquisition"
+version = "0.1.0"
+source = { editable = "packages/acquisition" }
+
+[[package]]
+name = "quietowl-agent-reach"
+version = "0.1.0"
+source = { editable = "connectors/agent-reach" }
+dependencies = [
+    { name = "quietowl-acquisition" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "quietowl-acquisition", editable = "packages/acquisition" }]
+
+[[package]]
+name = "quietowl-cli"
+version = "0.1.0"
+source = { editable = "apps/cli" }
+dependencies = [
+    { name = "quietowl-acquisition" },
+    { name = "quietowl-agent-reach" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "quietowl-acquisition", editable = "packages/acquisition" },
+    { name = "quietowl-agent-reach", editable = "connectors/agent-reach" },
+]

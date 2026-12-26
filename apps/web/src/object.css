@@ -1,0 +1,87 @@
+.objectLink {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.objectLink:hover,
+.objectLink svg {
+  color: var(--blue);
+}
+.objectLink svg,
+.objectDetail svg,
+.goalLinks svg {
+  height: 15px;
+  width: 15px;
+}
+.objectDetail {
+  padding: 20px clamp(16px, 4vw, 24px) 26px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  scrollbar-width: thin;
+}
+.objectDetail section {
+  margin-top: 24px;
+}
+.objectDetail h3,
+.goalLinks h3,
+.savedAccount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.objectDetail h3 {
+  margin-bottom: 8px;
+}
+.objectDetail h3 svg,
+.goalLinks h3 svg {
+  color: var(--blue);
+  height: 17px;
+  width: 17px;
+}
+.relationship {
+  font-size: 14px;
+  padding: 12px 0;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.relationship:hover {
+  color: var(--blue);
+}
+.relationship span:nth-child(2) {
+  margin-left: auto;
+  text-align: right;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.relationship b {
+  display: block;
+  font-weight: 550;
+  margin-top: 3px;
+}
+.directSources h3 button {
+  margin-left: auto;
+  font-size: 13px;
+}
+.directSource {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.directSource .line {
+  align-items: center;
+  gap: 12px;
+}
+.directSource .secondary {
+  flex: none;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.directSource p {
+  margin-top: 6px;
+}
+.directSource .objectLink {
+  overflow-wrap: anywhere;
+}

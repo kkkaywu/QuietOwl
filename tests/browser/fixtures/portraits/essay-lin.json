@@ -1,0 +1,76 @@
+{
+  "entityId": "essay-lin",
+  "sources": [
+    {
+      "id": "winter",
+      "date": "2026-01-16",
+      "type": "技术访谈 · 本人发言",
+      "publisher": "微光周刊",
+      "title": "为什么从开发环境入手",
+      "location": "开场访谈 · 02:18",
+      "summary": "林澈谈到配置时间的成本。她希望给每个开发者一套随时可用的测试环境。",
+      "url": "https://example.org/interview"
+    },
+    {
+      "id": "spring",
+      "date": "2026-05-07",
+      "type": "工作室手记",
+      "publisher": "海岬工作室",
+      "title": "让更多人参与代码审查",
+      "location": "开发日志 · 第二段",
+      "summary": "工作室公布新工具，林澈谈到人工审核与自动化的边界。",
+      "url": "https://example.org/log"
+    }
+  ],
+  "intro": {
+    "text": "海岬工作室的开发者，关注协作工具和开发环境。她在技术访谈里谈过自动化的适用范围。",
+    "refs": [
+      "winter",
+      "spring"
+    ]
+  },
+  "topics": [
+    {
+      "name": "开发环境",
+      "title": "把哪部分开发工作移到云端？",
+      "summary": "她希望减少重复配置，把可复现的测试交给云端，交互式调试仍留在本地。",
+      "limit": "两次陈述面向不同开发场景。",
+      "points": [
+        {
+          "ref": "winter",
+          "title": "重复配置拖慢了协作",
+          "text": "为新成员提供可复用的测试环境。"
+        },
+        {
+          "ref": "spring",
+          "title": "保留交互式调试",
+          "text": "提到本地调试仍有价值。"
+        }
+      ]
+    },
+    {
+      "name": "代码审查",
+      "title": "代码审查的边界在哪里？",
+      "summary": "她主张为影响权限的改动保留人工检查。",
+      "limit": "仅有一次公开表达。",
+      "points": [
+        {
+          "ref": "spring",
+          "title": "高风险变更需要复查",
+          "text": "涉及权限的部分仍由作者审核。"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "海岬工作室",
+      "role": "项目团队",
+      "text": "五月的工作室手记将她列为开发者。",
+      "refs": [
+        "spring"
+      ]
+    }
+  ],
+  "limit": "没有足够资料确定任职起止时间。"
+}

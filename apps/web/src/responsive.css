@@ -1,0 +1,215 @@
+@media (min-width: 1580px) {
+  .readScroll {
+    padding-top: 40px;
+  }
+}
+@media (max-width: 1180px) {
+  .layout {
+    --pad: 16px;
+    --gap: 14px;
+  }
+  .reading {
+    --margin: 22px;
+  }
+  .filters {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .filters button {
+    font-size: 12px;
+    margin: 0;
+  }
+  .item {
+    padding: 17px;
+  }
+  .feedback {
+    gap: 6px;
+  }
+  .feedback button:is(.secondary, .primary) {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 790px) {
+  .inbox {
+    display: flex;
+    margin: 0 12px 12px;
+  }
+  .stream,
+  .reading {
+    flex: 1;
+    border-radius: 15px;
+    min-height: 0;
+  }
+  .item {
+    padding: 19px 23px;
+  }
+  .item[aria-pressed="true"] {
+    background: transparent;
+  }
+  .item[aria-pressed="true"]:before {
+    display: none;
+  }
+  .item h3 {
+    font-size: 16px;
+  }
+  .filters {
+    gap: 18px;
+    padding-inline: 22px;
+  }
+  .filters button {
+    font-size: 13px;
+  }
+  .readScroll {
+    padding-top: 17px;
+    scrollbar-gutter: auto;
+  }
+  .feedback {
+    gap: 8px;
+  }
+  .feedback button:is(.secondary, .primary) {
+    padding-inline: 14px;
+  }
+  .feedback button.secondary:last-child {
+    padding: 0 10px;
+  }
+  .search {
+    width: 190px;
+  }
+  .sourceQuery {
+    grid-template-columns: 1fr auto;
+  }
+  .sourceQuery select {
+    grid-column: 1/-1;
+  }
+  .streamEnd {
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 580px) {
+  .filters {
+    gap: 14px;
+    min-height: 45px;
+    height: 45px;
+    padding-inline: 18px;
+  }
+  .item {
+    padding: 17px 18px;
+    gap: 8px;
+  }
+  .item h3 {
+    font-size: 15px;
+  }
+  .reading {
+    --margin: 18px;
+  }
+  .respond {
+    padding: 12px var(--margin) calc(14px + env(safe-area-inset-bottom));
+  }
+  .feedback,
+  .moreFeedback {
+    gap: 6px;
+  }
+  .feedback button:is(.secondary, .primary),
+  .moreFeedback button.secondary {
+    padding-inline: 10px;
+    min-height: 40px;
+    flex: auto;
+    font-size: 13px;
+  }
+  .feedback svg {
+    display: none;
+  }
+  .feedback button:last-child svg {
+    display: block;
+  }
+  .feedback button.secondary:last-child {
+    flex: 0;
+  }
+  .articleMeta {
+    font-size: 11.5px;
+    gap: 7px;
+  }
+  .storyTitle {
+    font-size: 22px;
+  }
+  .abstract {
+    font-size: 14px;
+  }
+  .impactCard {
+    padding: 14px;
+  }
+  .perspective {
+    font-size: 12px;
+  }
+  .choice {
+    max-width: 145px;
+  }
+  .level {
+    font-size: 11.5px;
+  }
+  .fields,
+  .guide {
+    padding: 18px;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields input:not([type="checkbox"]),
+  .fields select,
+  .fields textarea,
+  .sourceQuery input,
+  .sourceQuery select,
+  .sourceBind select,
+  .search input {
+    font-size: 16px;
+  }
+  .formFoot {
+    padding: 13px 17px;
+  }
+  .formFoot [role="alert"] {
+    width: 100%;
+  }
+  .objectList > div > div {
+    width: 100%;
+  }
+  .sheet {
+    padding: 20px 16px;
+  }
+  .sectionHead {
+    gap: 8px;
+  }
+  .goalCard,
+  .watchItem,
+  .searchBox {
+    padding: 16px;
+  }
+  .empty {
+    padding: 22px;
+  }
+  .empty h2 {
+    font-size: 19px;
+  }
+  .emptyArt {
+    height: 72px;
+    width: 72px;
+  }
+}
+@media (max-width: 370px) {
+  .filters {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+  .filters button {
+    font-size: 12px;
+  }
+  .feedback button:is(.secondary, .primary) {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .reading {
+    --margin: 12px;
+  }
+  .choice {
+    max-width: 120px;
+  }
+}

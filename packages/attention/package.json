@@ -1,0 +1,10 @@
+{
+  "name": "@quietowl/attention",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@quietowl/ontology": "*",
+    "@quietowl/intelligence": "*"
+  }
+}

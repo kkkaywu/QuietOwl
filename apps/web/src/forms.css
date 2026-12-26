@@ -1,0 +1,352 @@
+dialog {
+  margin: auto;
+  background: var(--card);
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+  padding: 0;
+  width: min(578px, 94vw);
+  max-height: 91dvh;
+  box-shadow: 0 20px 100px #10281c30;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #0d221e55;
+  backdrop-filter: blur(3px);
+}
+.modalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 24px;
+  border-bottom: 1px solid var(--line);
+}
+dialog form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fields,
+.guide {
+  overflow: auto;
+  padding: 21px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  scrollbar-width: thin;
+}
+.fields > * {
+  flex: none;
+}
+.guide section {
+  display: flex;
+  gap: 15px;
+}
+.guide svg,
+.formSection svg {
+  color: var(--blue);
+  margin-top: 2px;
+}
+.guide p {
+  color: var(--muted-foreground);
+  margin-top: 4px;
+}
+.fields label,
+.sourceBind label {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.fields input:not([type="checkbox"]),
+.fields select,
+.fields textarea,
+.sourceQuery input,
+.sourceQuery select,
+.sourceBind select {
+  background: var(--card);
+  appearance: auto;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.fields textarea {
+  resize: vertical;
+  min-height: 66px;
+}
+.fields input[type="checkbox"],
+.pick input {
+  accent-color: var(--blue);
+  margin: 0;
+  height: 16px;
+  width: 16px;
+  flex-shrink: 0;
+}
+.fields .check,
+.formSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.formSection p,
+.note,
+.hint {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  line-height: 1.75;
+}
+.formSection p {
+  margin-top: 6px;
+}
+.fields .hint {
+  margin-top: -6px;
+}
+.fields .link {
+  align-self: flex-start;
+  font-size: 13px;
+}
+.formFoot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding: 16px 24px;
+  flex-wrap: wrap;
+}
+[role="alert"] {
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.formFoot [role="alert"] {
+  margin-right: auto;
+  max-width: 100%;
+}
+.binding {
+  padding: 15px;
+  background: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  display: grid;
+  gap: 13px;
+}
+.binding b {
+  font-weight: 550;
+  color: var(--secondary-text);
+  font-size: 12px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.clause {
+  display: grid;
+  grid-template-columns: minmax(90px, 30%) 1fr 32px;
+  gap: 7px;
+  align-items: center;
+}
+.sheet {
+  padding: 2px var(--pad) 50px;
+  flex: 1;
+}
+.sheet > * {
+  max-width: 1150px;
+  margin-inline: auto;
+}
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sectionHead:not(:first-child) {
+  margin-top: 32px;
+}
+.sectionHead span {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.goalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 18px;
+}
+.goalCard,
+.searchBox,
+.watchItem,
+.objectList {
+  background: var(--card);
+  box-shadow: var(--elevation);
+  border-radius: 18px;
+  padding: 22px;
+}
+.goalCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.goalCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+}
+.goalCard button {
+  font-size: 13px;
+  align-self: flex-start;
+}
+.goalCard p {
+  color: var(--secondary-text);
+}
+.criterion {
+  line-height: 1.7;
+  font-size: 13px;
+}
+.criterion b {
+  color: var(--blue);
+  font-weight: 550;
+  margin-right: 10px;
+}
+.objects {
+  margin-top: auto;
+}
+.objects > div {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.objects span,
+.objects em {
+  color: var(--muted-foreground);
+  font-style: normal;
+  white-space: nowrap;
+}
+.objects em {
+  margin-left: auto;
+}
+.objects strong,
+.objectList b {
+  font-weight: 550;
+}
+.objectList {
+  padding: 0 20px;
+}
+.objectList > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 13px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.objectList > div + div {
+  border-top: 1px solid var(--line);
+}
+.objectList > div > div,
+.rowActions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.sourceQuery {
+  display: grid;
+  grid-template-columns: 157px minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.sourceBind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin-top: 20px;
+}
+.sourceBind label {
+  flex: 1 1 155px;
+}
+.sourceBind button {
+  min-height: 40px;
+}
+.searchBox .hint {
+  margin-top: 8px;
+}
+.searchBox > .link,
+.searchBox > [role="alert"] {
+  margin-top: 17px;
+}
+.queryResults {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+}
+.pick + .pick {
+  border-top: 1px solid var(--line);
+}
+.pick label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.pick p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.pick a {
+  margin-left: auto;
+}
+.watchPlaceholder {
+  padding: 30px 22px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+.watchItem {
+  margin-top: 12px;
+}
+.watchItem p {
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.watchItem small {
+  color: var(--muted-foreground);
+  display: block;
+  margin-top: 5px;
+  line-height: 1.8;
+}
+.rowActions {
+  margin-top: 14px;
+}

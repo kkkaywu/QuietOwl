@@ -1,0 +1,44 @@
+.watchActivity {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--secondary-text);
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.watchActivity.feed {
+  max-width: 1400px;
+  margin: 0 auto 10px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--tint);
+}
+.watchActivity.overview {
+  margin-top: 12px;
+}
+.watchRead,
+.watchCoverage {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.watchRead strong {
+  font-weight: 600;
+}
+.watchCoverage {
+  gap: 0 6px;
+  color: var(--muted-foreground);
+}
+.watchCoverage a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--blue);
+}
+.watchCoverage a svg {
+  width: 13px;
+  height: 13px;
+}
+.watchCoverage a:hover {
+  text-decoration: underline;
+}

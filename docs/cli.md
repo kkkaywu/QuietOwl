@@ -2,7 +2,11 @@
 
 [Quick start](../README.md) · [Record format](architecture.md) · [简体中文](../README.zh-CN.md)
 
+This guide covers the independent Python CLI. The [local TypeScript app](../README.md#run-the-local-app) runs separately and uses PostgreSQL.
+
 Run these examples in a fresh checkout with Python 3.9+ and SQLite. The installed `quietowl` command accepts the same arguments as `python3 -m quietowl`. Each command has `--help`. The commands use `capture.db` by default, except for `demo`, which uses `demo.db`.
+
+To install the command from a checkout, use `python3 -m pip install -r requirements.txt` in a new virtual environment. See [offline installation and upgrades](../CONTRIBUTING.md#offline-installation-and-upgrades) to transfer the wheels or replace an older bundle.
 
 ## Explore a correction offline
 
@@ -80,4 +84,4 @@ Provide a single trusted v1 JSON object up to 4 MiB on standard input. Choose a 
 
 ## Retries and exit codes
 
-Use the same `--batch` with `run` or `import-reach` to resume an interrupted round. Already committed tasks reuse their original outcome, including errors. Omit the flag for a new attempt. Exit code 0 means the command completed, 1 means a collection returned partial data or an error, and 2 indicates an argument, input, or local operation error. A simulated timeout in the offline demo is expected and leaves the demo exit code at 0.
+Use the same `--batch` with `run` or `import-reach` to resume an interrupted round. Supply a nonblank batch ID. Already committed tasks reuse their original outcome, including errors, without invoking the reader again. Omit the flag for a new attempt. To reinterpret retained bytes without a new attempt, use the [Python reparse API](../packages/acquisition/README.md#external-readers-and-offline-parsing). Exit code 0 means the command completed, 1 means a collection returned partial data or an error, and 2 indicates an argument, input, or local operation error. A simulated timeout in the offline demo is expected and leaves the demo exit code at 0.

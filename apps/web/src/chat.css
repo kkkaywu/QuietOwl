@@ -1,0 +1,213 @@
+.owlChat {
+  width: 42%;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.chatBar,
+.chatScope {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.owlChat > .chatBar {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.chatBar svg {
+  width: 18px;
+}
+.owlChat select {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--card);
+  border: none;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.chatBar select {
+  flex: 1;
+  font-weight: 600;
+}
+.chatBody {
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+  min-height: 0;
+}
+.chatWelcome {
+  padding: 10% 4%;
+  color: var(--secondary-text);
+}
+.chatWelcome svg {
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.chatBody h3 {
+  font-size: 18px;
+  color: var(--foreground);
+  margin: 8px 0;
+}
+.chatWelcome p {
+  margin-bottom: 22px;
+}
+.chatWelcome button {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: block;
+  margin: 8px 0;
+  color: var(--foreground);
+}
+.chatWelcome button:hover,
+.chatQuestion,
+.chatScope button {
+  background: var(--tint);
+}
+.chatTurn p {
+  white-space: pre-wrap;
+  margin: 8px 0 14px;
+}
+.chatTurn .chatQuestion {
+  margin: 12px 0 18px auto;
+  width: fit-content;
+  max-width: 90%;
+  padding: 10px 14px;
+  border-radius: 14px 14px 3px 14px;
+}
+.chatTurn details,
+.chatConsent,
+.owlChat small {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+.chatTurn summary {
+  cursor: pointer;
+}
+.chatTurn details button {
+  display: block;
+  text-align: left;
+  margin: 5px 0;
+}
+.chatComposer {
+  margin: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  background: var(--card);
+}
+.chatComposer:focus-within {
+  border-color: var(--blue);
+}
+.chatScope {
+  flex-wrap: wrap;
+  max-height: 90px;
+  overflow: auto;
+}
+.chatScope button,
+.chatScope select {
+  color: var(--blue);
+  font-size: 12px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 7px;
+  border-radius: 8px;
+}
+.owlChat textarea {
+  width: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 4px;
+  box-shadow: none;
+}
+.owlChat .chatSend {
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+}
+.owlChat button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.chatConsent,
+.owlChat [role="alert"] {
+  padding: 9px 18px;
+}
+.chatConsent input {
+  vertical-align: middle;
+}
+@media (max-width: 790px) {
+  .owlChat {
+    width: 100%;
+  }
+}
+.chatBar .chatModel {
+  max-width: 60%;
+  padding: 4px 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--blue);
+  background: var(--tint);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.owlChat .modelPanel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modelPanel p {
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+.modelPanel label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.owlChat .modelPanel :is(select, input) {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 9px 10px;
+  min-width: 0;
+}
+.modelPanel :is(small, button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modelPanel small {
+  align-items: flex-start;
+}
+.modelPanel svg {
+  flex: none;
+  width: 16px;
+  height: 19px;
+}
+.modelPanel button {
+  justify-content: center;
+  border-radius: 10px;
+  padding: 10px;
+}
+.modelPanel .modelSave {
+  margin-top: 8px;
+  background: var(--blue);
+  color: white;
+}
+.modelPanel .modelRemove {
+  color: var(--secondary-text);
+}

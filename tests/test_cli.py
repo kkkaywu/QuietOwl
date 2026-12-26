@@ -1,11 +1,14 @@
 """Exercise delivered commands without accessing web services."""
 
+from contextlib import closing
 from pathlib import Path
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+
+from quietowl.acquisition import Batch, Item, Reader, Response, Task, connect, record
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,6 +52,27 @@ class CliTest(unittest.TestCase):
         self.assertEqual(stats["exceptions"], [[6, "TIMEOUT"]])
         self.assertEqual([diff["old"]["seq"], diff["new"]["seq"]], [3, 4])
         self.assertIn("Only new signups", diff["new"]["text"])
+
+    def test_change_consumer_compares_only_matching_representations(self):
+        task = Task("page", "https://vendor.example/news")
+
+        def extract(task, response):
+            return Batch([Item(task.target, "document", text=response.payload.decode())])
+
+        def summary(task, response):
+            return Batch([Item(task.target, "document", text="Short")])
+
+        full = Reader("story", "1", extract, profile="full")
+        brief = Reader("story", "1", summary, profile="summary")
+        with closing(connect(self.db)) as db:
+            for reader in (full, brief, full):
+                record(db, task, Response(b"Full text"), "product", reader=reader)
+            lines = self.call("replay", "--db", self.db, "--scope", "public")
+            self.assertEqual(self.call(standalone="changes.py", stdin=lines), b"")
+            record(db, task, Response(b"New text"), "product", reader=full)
+        lines = self.call("replay", "--db", self.db, "--scope", "public")
+        change = json.loads(self.call(standalone="changes.py", stdin=lines))
+        self.assertEqual([change["old"]["seq"], change["new"]["seq"]], [3, 4])
 
     def test_agent_reach(self):
         result = (ROOT / "examples" / "reach-v1.json").read_bytes()

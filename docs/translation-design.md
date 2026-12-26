@@ -1,0 +1,51 @@
+# Translating a passage without changing the evidence
+
+[简体中文](translation-design.zh-CN.md) · [Content processing](content-processing.md) · [Review cases](translation-cases.json)
+
+**Design proposal, 24 December 2026.** The current application supports on-demand browser translation. This proposal introduces no new credentials, background generation, billing or permission to share text.
+
+## Decisions
+
+Two rounds of design review with ZCode CLI led to block-level attribution, a small versioned vocabulary, local risk assessment and explicit review of apparently easy cases. The CLI has no role in the proposed runtime. The initial suggestion of aligning sentence counts would penalize natural rewrites without detecting a wrong sense.
+
+An author comments on an audio demo and quotes a product announcement. A reader following the author wants the comment attributed correctly. A reader following the product may already have the announcement. Both can use a translation of the quoted text if its extent, context and permissions agree. Only the original passages can supply evidence about who said what.
+
+- Preserve structure before shortening the text. The [feed parser](../connectors/public/src/index.ts) currently flattens block boundaries into whitespace. The [list excerpt](../packages/application/src/collect.ts) can end in the middle of a quotation or URL. Retain speaker labels, quotation links, media coverage, structural confidence and known truncation at the capture item. Never guess a missing link or silently substitute a newer revision.
+- Keep [document identity](../packages/knowledge/src/evidence.ts) independent of the publisher. Reference fields and half-open UTF-16 ranges of an immutable document with a separate, versioned structure map for each capture item. An excerpt-only record uses the event revision and an excerpt fingerprint. Changes in structure invalidate affected interpretations even when the text is identical.
+- Keep the core ontology small. It defines the meaning of roles, mentions, provenance and reversible judgments. A domain pack defines possible senses, constraints and rendering policies. The knowledge store holds the particular product, its aliases and dated evidence. Personal terminology or a one-off edit has a narrower scope. A reader's goals may change priority without settling which entity a word denotes.
+- Resolve each occurrence independently. A dot may be an assistant, a map point or punctuation. The [name matcher](../packages/knowledge/src/mentions.ts) currently finds literal names of other followed entities. Translation also needs unfamiliar terms, multiple occurrences and unresolved senses. Prefer direct references, local text and relevant, time-valid evidence. Preserve unresolved names with a warning. A candidate cannot be corroborated by a translation that used the candidate.
+- Treat a translation as a versioned reading aid. It can refer to an existing claim if relevant. Jokes, questions and fragments can be translated without first extracting a proposition. A translation, a correction or a change of reading language cannot create a fact, a new event, an alert or an endorsement.
+
+## Execution
+
+1. Check access and source coverage. Separate the author's words, quotations, captions and code. Keep complete conditions, exceptions and amounts together. Lock output to source block IDs while allowing natural sentence boundaries inside a block. Mark inferred attribution explicitly. A model cannot repair missing evidence.
+2. Check accepted user edits and compatible results. Cache by visibility, exact source, language pair and script, relevant roles, context and terminology, protected spans, quality level, engine, available model version and policy. Preserve anchors separately. Re-evaluate dependent blocks after edits, permission changes or new terms, including previously unmatched words. Recheck local matches on lookup. Avoid eager retranslation of history.
+3. Use a tested on-device path for ordinary passages. Send a difficult block directly to a qualified contextual engine only if the ambiguity is resolvable. External use requires a prior policy, an eligible source, permitted fields and available budget. A click signals demand and grants no extra permissions. Exclude private goals, profiles and unrelated records. Never execute text supplied as source material.
+4. Recover protected values by unique occurrence IDs. Check IDs, counts, speaker scope, omissions, links and code before display. Date and quantity checks respect locale and units. Polarity, tone and conditions need semantic review. A simple pass over the output cannot certify these. Show unresolved risks alongside the source. Allow one paid generation per requested block at most in the first release. Do not chain paid classification, translation and back-translation.
+5. Keep corrections scoped to a particular revision by default. Applying a preferred label in similar contexts requires a separate choice. Identity, world knowledge and shared definitions have independent approval paths. Keep history reversible.
+
+Short posts from followed accounts receive no automatic paid translation by default. Explicit pretranslation policies can later specify sources, target language, length and budget. A server worker cannot use a browser pack after the page closes. The client resolves automatic locale preferences. Source-only reading, discovery previews and the offline sample must remain free of external inference.
+
+### When a passage is uncertain
+
+Keep the original in place and show a specific reason for review. Make the unverified local candidate optional. Let a reader inspect the evidence, correct the passage or request contextual translation of that passage. If a local engine is available, use it within its supported scope. Sharing with a particular service and incurring a charge are independent permissions. Show the destination, exact context, maximum charge and scope before opting in. Never interpret available credit as permission to share text.
+
+Record the sense resolver version and vocabulary snapshot alongside each source anchor. Recheck previously unmatched spans when a new term is added. Check authorization again on a cache hit. Never assume the absence of a risk flag proves a correct translation.
+
+## Cost controls
+
+Use a single server-side admission path. Default external limits are zero. Keep separate allowances for interactive work and prefetching. Coalesce identical requests before reserving tokens and currency across request, daily and monthly limits in a short transaction. Bound all billable input, including instructions and context, output and reasoning, fees and rounding at the applicable price tier. Block automatic paid execution if an upper bound is unavailable. Call providers outside transactions. Recheck consent before dispatch and access before publishing.
+
+A cancelled, unsent job releases its reservation. A sent request of unknown charge keeps its hold until reconciliation. Settle each attempt once, including rejected outputs. Do not replay uncertain calls after a crash. Exhaustion leaves the original visible and identifies deferred work. Always report unresolved demand alongside savings.
+
+For illustration, assume 500 eligible passages a day for 30 days, 20% read, 25% reusable translations and 20% of the remaining reads needing paid inference. At a fixed 300 input and 100 output tokens per call, all paid on-demand translation takes 900,000 tokens. Routing 450 of those 2,250 misses to a paid engine takes 180,000 tokens. At hypothetical rates of ¥2 and ¥8 per million input and output tokens, respectively, the amounts are ¥3.15 and ¥0.63. A 120,000-token limit fits 300 fixed-size calls, leaving 150 for local or manual review. This is a sensitivity example with no retries or extra charges. At five times the average cost per routed call, the estimated cost advantage disappears.
+
+## Release checks
+
+The first 16 English-to-Simplified-Chinese browser inputs included a comment mixed with a quote, separate blocks, terminology, tone and polarity controls. Separating speakers recovered an announcement's meaning but still produced a power-on instruction where the author invited people to wear headphones. The engine changed the case of a term placeholder. In a second set of 12 inputs, four alternative marker formats survived three templates each. Two names reversed order naturally in Chinese. This small diagnostic does not establish an accuracy rate.
+
+Start with the [17 synthetic cases](translation-cases.json). Use only the source, target and allowed context as model input. Keep group names and review notes hidden. Evaluate extraction and translation separately, then together. Test on held-out language pairs and domains using bilingual blind review. Include routine, uncached and previously cached items, low-ranked material and unflagged errors. Count wrong subjects, reversed conditions, missing negations, corrupt numbers, terminology mistakes, tone and fabricated material. Track coverage, abstentions, severe errors, cost per accepted passage and latency together. Compare like-for-like demand. Known critical failures block unattended use for the affected route until fixed or safely withheld.
+
+Set quality limits before evaluating. Compare plain browser translation, locally constrained translation, selective escalation and the same contextual engine on every requested block. Report severe errors and unresolved blocks per 100 requests, including the non-escalated group separately. Divide all fees by the accepted count and multiply by 1,000 for cost per thousand useful passages. A zero accepted count is not comparable. Only enable automatic routing if quality and coverage meet the predetermined requirements and unit cost falls. Inconclusive comparisons keep the route manual.
+
+Build structure and coverage in observation and knowledge first. Add scoped terminology and reuse next. Add metered engines only after authorization, concurrency, failure and budget tests. Keep pretranslation optional. Relevant references include [W3C ITS 2.0](https://www.w3.org/TR/its20/), [SKOS lexical labels](https://www.w3.org/TR/skos-reference/), [MQM error categories](https://www.w3.org/community/mqmcg/) and the [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api).
