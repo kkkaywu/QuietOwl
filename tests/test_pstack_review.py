@@ -19,12 +19,36 @@ class ReviewTests(unittest.TestCase):
         self.root = Path(temp.name) / "checkout"
         scripts = self.root / "plugins/pstack/scripts"
         shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
-        self.command = [sys.executable, "-B", str(scripts / "review.py")]
+        entry = scripts / "review.py"
+        if os.name == "nt":
+            # Windows cannot execute the double's shebang. Keep the real command's
+            # temporary directory, arguments, environment and timeout handling.
+            entry = scripts / "windows_review.py"
+            entry.write_text(
+                """from contextlib import contextmanager
+import sys
+import review
+import zcode_review
+
+command = zcode_review.command
+
+@contextmanager
+def python_double(path):
+    with command(path) as (args, work):
+        yield [sys.executable, *args], work
+
+zcode_review.command = python_double
+sys.exit(review.main())
+""",
+                encoding="utf-8",
+            )
+        self.command = [sys.executable, "-B", str(entry)]
         self.local = self.root / ".pstack-local"
         self.cli = self.root.parent / "external reviewer"
         self.record = self.root.parent / "calls"
         self.env = {
             "PATH": os.defpath,
+            "TMPDIR": temp.name,
             "HOME": str(self.root),
             "PSTACK_ZCODE": "on",
             "PSTACK_ZCODE_BIN": str(self.cli),
@@ -135,6 +159,9 @@ class ReviewTests(unittest.TestCase):
 
     def test_only_ignored_local_permission_can_enable_a_clone(self):
         del self.env["PSTACK_ZCODE"]
+        git = shutil.which("git")
+        self.assertIsNotNone(git)
+        self.env["PATH"] = os.pathsep.join((str(Path(git).absolute().parent), os.defpath))
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         (self.root / ".gitignore").write_text("/.pstack-local/\n")
         self.local.mkdir()

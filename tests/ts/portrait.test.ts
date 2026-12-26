@@ -75,4 +75,6 @@ test("portrait notes stay bound to the person and account, and damaged files can
   await put("outside", notes)
   await symlink(join(root, "outside.json"), file)
   assert.deepEqual(await read(), unavailable)
+  await rm(join(root, "outside.json"))
+  assert.deepEqual(await read(), unavailable)
 })

@@ -279,7 +279,12 @@ export function chatService(
                 tools.close()
               }
             } finally {
-              await rm(cwd, { recursive: true, force: true })
+              // Windows can hold the working directory until the adapter and MCP bridge exit.
+              await rm(cwd, {
+                recursive: true,
+                force: true,
+                maxRetries: process.platform === "win32" ? 5 : 0,
+              })
             }
           }
         } catch {

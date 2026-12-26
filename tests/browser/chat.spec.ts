@@ -101,6 +101,7 @@ test("chat reads only the selected records via MCP and restores cited turns", as
   await open()
   await chat.getByLabel("历史对话").selectOption({ index: 1 })
   await expect(chat).toContainText("追问结果证据chatA")
+  await expect(chat).not.toContainText("未完成回复")
   await button("新建对话").click()
   await chat.getByLabel("选择助手").selectOption("Claude")
   await chat.getByRole("checkbox").check()
